@@ -1,0 +1,5 @@
+to open SWAgger UI: http://127.0.0.1:8000/docs
+
+script activiate: .venv\Scripts\activate
+
+uvicorn main:app --reload

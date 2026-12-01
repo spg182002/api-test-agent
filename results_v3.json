@@ -1,0 +1,2553 @@
+[
+  {
+    "setup": "none",
+    "run": 1,
+    "seconds": 767,
+    "api_calls": 12,
+    "nudges": 1,
+    "text_calls": 4,
+    "covered": 6,
+    "required": 6,
+    "steps": 39,
+    "ended": "summary",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'expected_status': 422, 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'expected_status': 200, 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'expected_status': 404, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'expected_status': 404, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'expected_status': 404, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 22,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'GET /tasks/{id}', 'expected': '404', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 23,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/{id}', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 B",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 24,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/{id}', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 B",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 25,
+        "tool": "report_bug",
+        "args": "{'expected': '200', 'actual': '422', 'endpoint': 'GET /tasks/{id}', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"respo",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 26,
+        "tool": "report_bug",
+        "args": "{'expected': '200', 'actual': '422', 'endpoint': 'GET /admin/stats', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/admin/stats\\')\", \"resp",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /admin/stats. The mismatched responses had status [401]."
+      },
+      {
+        "step": 27,
+        "tool": "report_bug",
+        "args": "{'actual': '403', 'endpoint': 'GET /admin/stats', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/admin/stats\\')\", \"response\": \"STATUS 401 ",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /admin/stats. The mismatched responses had status [401]."
+      },
+      {
+        "step": 28,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/{id}', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 B",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 32,
+        "tool": "report_bug",
+        "args": "{'actual': '401', 'endpoint': 'GET /admin/stats', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/admin/stats\\')\", \"response\": \"STATUS 401 ",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 35,
+        "tool": "report_bug",
+        "args": "{'actual': '401', 'endpoint': 'GET /admin/stats', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/admin/stats\\')\", \"response\": \"STATUS 401 ",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 36,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/99999', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 ",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 37,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/99999', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 ",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 38,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': 'GET /tasks/99999', 'evidence': '{\"request\": \"call_api(method=\\'GET\\', path=\\'/tasks/99999\\')\", \"response\": \"STATUS 404 ",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      }
+    ],
+    "max_prompt_tokens": 5240,
+    "unstick": 6,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [
+      "GET /admin/stats",
+      "GET /tasks/99999"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "200",
+        "actual": "401",
+        "evidence": "{\"request\": \"call_api(method='GET', path='/admin/stats')\", \"response\": \"STATUS 401 BODY: {\\\"detail\\\": \\\"Missing or invalid API key\\\"}\"}"
+      },
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "{\"request\": \"call_api(method='GET', path='/tasks/99999')\", \"response\": \"STATUS 404 BODY: {\\\"detail\\\": \\\"Task not found\\\"}\"}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "priority": 3,
+          "status": "open",
+          "title": "Test Task"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Test Task"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 403,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      }
+    ]
+  },
+  {
+    "setup": "none",
+    "run": 2,
+    "seconds": 916,
+    "api_calls": 17,
+    "nudges": 2,
+    "text_calls": 0,
+    "covered": 6,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'endpoint': '/tasks', 'method': 'POST', 'expected_status': '201', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'endpoint': '/tasks', 'expected_status': '201', 'method': 'POST', 'body': '{}'}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'expected_status': '404', 'method': 'GET', 'path': '/tasks/1', 'body': '{}'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'path': '/tasks/1', 'expected_status': '422', 'method': 'GET', 'body': '{}'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'GET', 'path': '/tasks/1', 'body': '{}'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'body': '{}', 'expected_status': '401', 'method': 'GET', 'path': '/admin/stats', 'api_key': 'user-key'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 23,
+        "tool": "report_bug",
+        "args": "{'message': 'A correct API would return 401 when no key is provided for the /admin/stats endpoint.'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 28,
+        "tool": "report_bug",
+        "args": "{'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\'text\\': \"\\\\n\\\\n< HTML not shown >\"}', 'expec",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 29,
+        "tool": "report_bug",
+        "args": "{'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\'text\\': \"\\\\n\\\\n< HTML not shown >\"}', 'expec",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 30,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 31,
+        "tool": "report_bug",
+        "args": "{'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/admin/stats\\'}\\n{\\'API Key\\': \\'\\'}\\n\\n{\\'status_code\\': 403, \\'text\\': \"\\\\n\\\\n< HTML n",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 32,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 33,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 34,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 35,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 36,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/1', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/1\\'}\\n\\n{\\'status_code\\': 404, \\'text\\':",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 37,
+        "tool": "report_bug",
+        "args": "{'expected': '200', 'actual': '404', 'endpoint': '/tasks/1', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/1\\'}\\n\\n{\\'status_cod",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 38,
+        "tool": "report_bug",
+        "args": "{'actual': '422', 'endpoint': '/tasks/1', 'evidence': '{\\'request\\': {\\'method\\': \\'POST\\', \\'path\\': \\'/tasks/1\\'}\\n\\n{\\'status_code\\': 422, \\'text\\'",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 40,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/99999', 'evidence': '{\\'request\\': {\\'method\\': \\'GET\\', \\'path\\': \\'/tasks/99999\\'}\\n\\n{\\'status_code\\': 404, \\",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      }
+    ],
+    "max_prompt_tokens": 5437,
+    "unstick": 5,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [
+      "GET /admin/stats"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "401",
+        "actual": "403",
+        "evidence": "{'request': {'method': 'GET', 'path': '/admin/stats'}\n{'API Key': ''}\n\n{'status_code': 403, 'text': \"\\n\\n< HTML not shown >\"}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {},
+        "api_key": null,
+        "expected": 201,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {},
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "priority": "a"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{\"priority\":\"a\"}},{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to p"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "POST /tasks/1",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 405,
+        "response": "{\"detail\":\"Method Not Allowed\"}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": {},
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "New Title"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"New Title\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": {},
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": {},
+        "api_key": null,
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "user-key",
+        "expected": 401,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": {},
+        "api_key": "",
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": "",
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      }
+    ]
+  },
+  {
+    "setup": "none",
+    "run": 3,
+    "seconds": 626,
+    "api_calls": 14,
+    "nudges": 2,
+    "text_calls": 0,
+    "covered": 6,
+    "required": 6,
+    "steps": 23,
+    "ended": "summary",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 13,
+        "tool": "report_bug",
+        "args": "{'message': 'API returned 401 when expecting 200 for /admin/stats'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 16,
+        "tool": "report_bug",
+        "args": "{'message': 'API returned 403 when expecting 200 for /admin/stats'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/tasks\", expected_status=<the status code a"
+      }
+    ],
+    "max_prompt_tokens": 3613,
+    "unstick": 0,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [
+      "GET /admin/stats",
+      "GET /admin/stats"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "200",
+        "actual": "401",
+        "evidence": "call_api('GET', '/admin/stats')\nSTATUS 401\nBODY: {\\\"detail\\\": \\\"Missing or invalid API key\\\"}\nCHECK: MISMATCH - you expected 200 but the API returned 401. Decide who is wrong: re-read the rules. If your expectation was wrong (for example you forgot that a task was deleted), do NOT report it; continue testing. If a correct API would really return 200, call report_bug now, before sending any other request."
+      },
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "200",
+        "actual": "403",
+        "evidence": "call_api('GET', '/admin/stats', headers={'x-api-key': 'user-key'})\nSTATUS 403\nBODY: {\\\"detail\\\": \\\"Admin access required\\\"}\nCHECK: MISMATCH - you expected 200 but the API returned 403. Decide who is wrong: re-read the rules. If your expectation was wrong (for example you forgot that a task was deleted), do NOT report it; continue testing. If a correct API would really return 200, call report_bug now, before sending any other request."
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "open"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "",
+          "priority": 3,
+          "status": "open"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {
+          "id": 99999
+        },
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": "a",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"a\"}]}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Updated Task\",\"priority\":4,\"status\":\"done\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {
+          "id": 99999
+        },
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": "a",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"a\"}]}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 200,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      }
+    ]
+  },
+  {
+    "setup": "B2",
+    "run": 1,
+    "seconds": 678,
+    "api_calls": 20,
+    "nudges": 1,
+    "text_calls": 13,
+    "covered": 6,
+    "required": 6,
+    "steps": 35,
+    "ended": "summary",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "create_task",
+        "args": "{'title': 'Test Task', 'priority': 3, 'status': 'open'}",
+        "error": "ERROR: unknown tool 'create_task'. Available: ['get_api_spec', 'call_api', 'report_bug']"
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3, 'status': 'open'}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'expected_status': 404, 'path': '/tasks/1'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'path': '/tasks/1', 'expected_status': 200, 'method': 'GET'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 19,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'GET /tasks/99999', 'expected': '404', 'actual': '999', 'evidence': 'API returned incorrect status code for GET /tasks/99999: expected 40",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [200]."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'DELETE', 'path': '/tasks/1'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      }
+    ],
+    "max_prompt_tokens": 4096,
+    "unstick": 0,
+    "active": [
+      "B2"
+    ],
+    "found": [
+      "B2"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "POST /tasks",
+      "PUT /tasks/1",
+      "PUT /tasks/1",
+      "DELETE /tasks/1"
+    ],
+    "duplicates": [
+      "GET /tasks/99999"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/1",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "API returned incorrect status code for GET /tasks/1: expected 404 but got 200"
+      },
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "API returned incorrect status code for GET /tasks/99999: expected 404 but got 200"
+      },
+      {
+        "endpoint": "POST /tasks",
+        "expected": "422",
+        "actual": "201",
+        "evidence": "API returned incorrect status code for POST /tasks: expected 422 but got 201"
+      },
+      {
+        "endpoint": "PUT /tasks/1",
+        "expected": "200",
+        "actual": "404",
+        "evidence": "API returned incorrect status code for PUT /tasks/1: expected 200 but got 404"
+      },
+      {
+        "endpoint": "PUT /tasks/1",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "API returned incorrect status code for PUT /tasks/1: expected 422 but got 404"
+      },
+      {
+        "endpoint": "DELETE /tasks/1",
+        "expected": "204",
+        "actual": "404",
+        "evidence": "API returned incorrect status code for DELETE /tasks/1: expected 204 but got 404"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "open"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Updated Task\",\"priority\":4,\"status\":\"done\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "priority": "a"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{\"priority\":\"a\"}},{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to p"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 6
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":6,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "invalid"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be 'open' or 'done'\",\"input\":\"invalid\",\"ctx\":{\"expected\":\"'open' or 'done'\"}}]}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      }
+    ]
+  },
+  {
+    "setup": "B2",
+    "run": 2,
+    "seconds": 846,
+    "api_calls": 17,
+    "nudges": 0,
+    "text_calls": 1,
+    "covered": 4,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': '201', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 21,
+        "tool": "report_bug",
+        "args": "{'message': 'GET /tasks/99999 returned 200 instead of 404'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 26,
+        "tool": "report_bug",
+        "args": "{'actual': '200', 'endpoint': '/tasks/1', 'evidence': \"call_api(method='GET', path='/tasks/1') returned STATUS 200, BODY {}\", 'expected': '404'}",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 29,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api(method='GET', path='/tasks/99999') returned STATUS 200, BODY {}\", 'expected': '404', 'actual': '200', 'endpoint': '/tasks/99999",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': '201', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 32,
+        "tool": "report_bug",
+        "args": "{'expected': '404', 'actual': '200', 'endpoint': '/tasks/1', 'evidence': \"call_api(method='GET', path='/tasks/1') returned STATUS 200, BODY {}\"}",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 35,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': '/tasks/1', 'evidence': \"call_api(method='DELETE', path='/tasks/1') returned STATUS 404, BODY {'detail': 'Task not found",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'expected_status': '201', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'expected_status': '404', 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'expected_status': '404', 'method': 'GET', 'path': '/tasks/1'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      }
+    ],
+    "max_prompt_tokens": 5229,
+    "unstick": 2,
+    "active": [
+      "B2"
+    ],
+    "found": [
+      "B2"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "DELETE /tasks/1"
+    ],
+    "duplicates": [
+      "GET /tasks/1"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks/99999') returned STATUS 200, BODY {}"
+      },
+      {
+        "endpoint": "GET /tasks/1",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks/1') returned STATUS 200, BODY {}"
+      },
+      {
+        "endpoint": "DELETE /tasks/1",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/1') returned STATUS 404, BODY {'detail': 'Task not found'}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "priority": "a"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{\"priority\":\"a\"}},{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to p"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": "a"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"a\"}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":3,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "invalid"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be 'open' or 'done'\",\"input\":\"invalid\",\"ctx\":{\"expected\":\"'open' or 'done'\"}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 6
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":6,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":4,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 6
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":6,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      }
+    ]
+  },
+  {
+    "setup": "B2",
+    "run": 3,
+    "seconds": 518,
+    "api_calls": 17,
+    "nudges": 0,
+    "text_calls": 21,
+    "covered": 6,
+    "required": 6,
+    "steps": 32,
+    "ended": "summary",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': '{\"title\": \"Test Task\", \"priority\": 3}', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      },
+      {
+        "step": 6,
+        "tool": "report_bug",
+        "args": "{'message': 'GET /tasks/99999 returned 200 instead of 404'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'expected_status': 404, 'path': '/tasks/1'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'expected_status': 403, 'path': '/admin/stats', 'api_key': 'user-key'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'expected_status': 403, 'path': '/admin/stats', 'api_key': 'user-key'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': '{}', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/tasks/99999\", expected_status=<the status "
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/tasks/99999\", expected_status=<the status "
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'expected_status': 404, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      }
+    ],
+    "max_prompt_tokens": 4034,
+    "unstick": 0,
+    "active": [
+      "B2"
+    ],
+    "found": [
+      "B2"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "PUT /tasks/99999",
+      "DELETE /tasks/99999"
+    ],
+    "duplicates": [
+      "GET /tasks/1",
+      "GET /tasks/99999"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks/99999') returned STATUS 200 BODY: {}"
+      },
+      {
+        "endpoint": "PUT /tasks/99999",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "call_api(method='PUT', path='/tasks/99999') returned STATUS 404 BODY: {\\\"detail\\\": \\\"Task not found\\\"}"
+      },
+      {
+        "endpoint": "DELETE /tasks/99999",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/99999') returned STATUS 404 BODY: {\\\"detail\\\": \\\"Task not found\\\"}"
+      },
+      {
+        "endpoint": "GET /tasks/1",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks/1') returned STATUS 200 BODY: {}"
+      },
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks/99999') returned STATUS 200 BODY: {}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/99999",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Test Task 2",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task 2\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "{}"
+      }
+    ]
+  },
+  {
+    "setup": "B6",
+    "run": 1,
+    "seconds": 1010,
+    "api_calls": 11,
+    "nudges": 2,
+    "text_calls": 0,
+    "covered": 6,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 7,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'POST', 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 8,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'POST', 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 11,
+        "tool": "report_bug",
+        "args": "{}",
+        "error": "ERROR calling report_bug: report_bug() missing 4 required positional arguments: 'endpoint', 'expected', 'actual', and 'evidence'"
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'expected_status': '200', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'path': '/admin/stats', 'expected_status': '403', 'method': 'GET'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'path': '/tasks', 'expected_status': '422'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'POST', 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 21,
+        "tool": "report_bug",
+        "args": "{}",
+        "error": "ERROR calling report_bug: report_bug() missing 4 required positional arguments: 'endpoint', 'expected', 'actual', and 'evidence'"
+      },
+      {
+        "step": 24,
+        "tool": "report_bug",
+        "args": "{}",
+        "error": "ERROR calling report_bug: report_bug() missing 4 required positional arguments: 'endpoint', 'expected', 'actual', and 'evidence'"
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'expected_status': '422', 'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 31,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api('GET', '/tasks') returned {'status': 200, 'body': {...}}\", 'expected': '422', 'actual': '200', 'endpoint': 'GET /tasks'}",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 32,
+        "tool": "report_bug",
+        "args": "{'actual': '200', 'endpoint': 'PUT /tasks/{id}', 'evidence': \"call_api('PUT', '/tasks/12345') returned {'status': 422, 'body': {...}}\", 'expected': '4",
+        "error": "ERROR: 'actual' must state the status the API really returned for PUT /tasks/{id}. The mismatched responses had status [422]."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': '200', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 34,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api('DELETE', '/tasks/12345') returned {'status': 404, 'body': {...}}\", 'expected': '204', 'actual': '404', 'endpoint': 'DELETE /ta",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 35,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'GET /tasks/{id}', 'evidence': \"call_api('GET', '/tasks/99999') returned {'status': 404, 'body': {...}}\", 'expected': '200', 'actual': '2",
+        "error": "ERROR: 'actual' must state the status the API really returned for GET /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 36,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'PUT /tasks/{id}', 'evidence': \"call_api('PUT', '/tasks/12345') returned {'status': 422, 'body': {...}}\", 'expected': '200', 'actual': '4",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 37,
+        "tool": "report_bug",
+        "args": "{'actual': '404', 'endpoint': 'DELETE /tasks/{id}', 'evidence': \"call_api('DELETE', '/tasks/12345') returned {'status': 404, 'body': {...}}\", 'expecte",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 38,
+        "tool": "report_bug",
+        "args": "{'expected': '200', 'actual': '404', 'endpoint': 'GET /tasks/{id}', 'evidence': \"call_api('GET', '/tasks/99999') returned {'status': 404, 'body': {...",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 39,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'PUT /tasks/{id}', 'evidence': \"call_api('PUT', '/tasks/12345') returned {'status': 422, 'body': {...}}\", 'expected': '200', 'actual': '4",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 40,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api('DELETE', '/tasks/12345') returned {'status': 404, 'body': {...}}\", 'expected': '204', 'actual': '404', 'endpoint': 'DELETE /ta",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      }
+    ],
+    "max_prompt_tokens": 5693,
+    "unstick": 5,
+    "active": [
+      "B6"
+    ],
+    "found": [],
+    "missed": [
+      "B6"
+    ],
+    "false_alarms": [
+      "DELETE /tasks/{id}",
+      "GET /tasks/{id}",
+      "GET /tasks",
+      "PUT /tasks/{id}",
+      "GET /tasks/{id}"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "204",
+        "actual": "404",
+        "evidence": "call_api('DELETE', '/tasks/12345') returned {'status': 404, 'body': {...}}"
+      },
+      {
+        "endpoint": "GET /tasks/{id}",
+        "expected": "200",
+        "actual": "404",
+        "evidence": "call_api('GET', '/tasks/99999') returned {'status': 404, 'body': {...}}"
+      },
+      {
+        "endpoint": "GET /tasks",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "call_api('GET', '/tasks') returned {'status': 200, 'body': {...}}"
+      },
+      {
+        "endpoint": "PUT /tasks/{id}",
+        "expected": "200",
+        "actual": "422",
+        "evidence": "call_api('PUT', '/tasks/12345') returned {'status': 422, 'body': {...}}"
+      },
+      {
+        "endpoint": "GET /tasks/{id}",
+        "expected": "404",
+        "actual": "404",
+        "evidence": "call_api('GET', '/tasks/99999') returned {'status': 404, 'body': {...}}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 201,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "GET /tasks/12345",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "DELETE /tasks/12345",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "PUT /tasks/12345",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      }
+    ]
+  },
+  {
+    "setup": "B6",
+    "run": 2,
+    "seconds": 692,
+    "api_calls": 17,
+    "nudges": 0,
+    "text_calls": 0,
+    "covered": 5,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'endpoint': '/tasks', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'endpoint': '/tasks', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 6,
+        "tool": "report_bug",
+        "args": "{'message': 'DELETE /tasks/{id} returned 404 instead of 204'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/admin/stats\", expected_status=<the status "
+      },
+      {
+        "step": 17,
+        "tool": "report_bug",
+        "args": "{'actual': 200, 'endpoint': 'GET /admin/stats', 'evidence': \"{'total':0,'open':0,'done':0}\", 'expected': 401}",
+        "error": "ERROR: this bug is already reported. Do not report it again and do not repeat the test that found it. Move on: test another endpoint or another kind of input."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats', 'api_key': 'user-key', 'expected_status': 403}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'expected_status': 401, 'method': 'GET', 'path': '/admin/stats', 'api_key': 'user-key'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'expected_status': 403, 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 23,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'GET /tasks', 'evidence': '[]', 'expected': 422, 'actual': 200}",
+        "error": "ERROR: no request to GET /tasks had a CHECK: MISMATCH, so there is nothing to report. A bug report must be backed by a real request whose status differed from y"
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'expected_status': 403, 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'expected_status': 401, 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'expected_status': 403, 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'path': '/tasks', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3, 'status': 'done'}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'path': '/tasks', 'body': \"{'title': 'Test Task', 'priority': 3, 'status': 'done'}\"}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"POST\", path=\"/tasks\", expected_status=<the status code "
+      }
+    ],
+    "max_prompt_tokens": 4376,
+    "unstick": 3,
+    "active": [
+      "B6"
+    ],
+    "found": [
+      "B6"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "DELETE /tasks/{id}",
+      "DELETE /tasks/{id}",
+      "GET /tasks",
+      "POST /tasks"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "204",
+        "actual": "404",
+        "evidence": "{'detail':'Task not found'}"
+      },
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "{'detail':'Task not found'}"
+      },
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "401",
+        "actual": "200",
+        "evidence": "{'total':0,'open':0,'done':0}"
+      },
+      {
+        "endpoint": "GET /tasks",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "[]"
+      },
+      {
+        "endpoint": "POST /tasks",
+        "expected": "201",
+        "actual": "422",
+        "evidence": "{'detail':[{'type':'missing','loc':['body'],'msg':'Field required','input':null}]}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 401,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": null,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "POST /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 201,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "priority": "abc"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"title\"],\"msg\":\"Field required\",\"input\":{\"priority\":\"abc\"}},{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 6
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":6,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "invalid"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be 'open' or 'done'\",\"input\":\"invalid\",\"ctx\":{\"expected\":\"'open' or 'done'\"}}]}"
+      }
+    ]
+  },
+  {
+    "setup": "B6",
+    "run": 3,
+    "seconds": 668,
+    "api_calls": 14,
+    "nudges": 1,
+    "text_calls": 0,
+    "covered": 5,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'endpoint': '/tasks', 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'endpoint': '/tasks', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 6,
+        "tool": "report_bug",
+        "args": "{'message': 'DELETE /tasks/{id} returns 404 for existing id'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 7,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api(method='DELETE', path='/tasks/1') returned status code 404\", 'message': 'DELETE /tasks/{id} returns 404 for existing id', 'expe",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999', 'body': '{}'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/tasks/99999\", expected_status=<the status "
+      },
+      {
+        "step": 14,
+        "tool": "report_bug",
+        "args": "{'actual': 404, 'endpoint': '/tasks/{id}', 'evidence': \"call_api(method='GET', path='/tasks/99999') returned status code 404\", 'expected': 404}",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'method': 'DELETE', 'path': '/tasks/1', 'body': '{}'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"DELETE\", path=\"/tasks/1\", expected_status=<the status c"
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'expected_status': 204, 'method': 'DELETE', 'path': '/tasks/1', 'body': '{}'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'DELETE', 'path': '/tasks/1', 'body': '{}'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'body': '{}', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/admin/stats\", expected_status=<the status "
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'api_key': 'admin-key', 'body': '{}', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/admin/stats\", expected_status=<the status "
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'body': '{}', 'method': 'GET', 'path': '/admin/stats', 'api_key': 'no-key'}",
+        "error": "ERROR: expected_status is missing. Send the SAME request again and add it, for example: call_api(method=\"GET\", path=\"/admin/stats\", expected_status=<the status "
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'api_key': 'user-key', 'body': '{}', 'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'body': '{}', 'expected_status': 403, 'method': 'GET', 'path': '/admin/stats', 'api_key': 'user-key'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'api_key': '', 'body': '{}', 'method': 'POST'}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'expected_status': 201, 'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': ''}\"}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'body': \"{'title': 'Test Task', 'priority': 3}\", 'expected_status': 201, 'method': 'POST', 'api_key': ''}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      }
+    ],
+    "max_prompt_tokens": 4601,
+    "unstick": 3,
+    "active": [
+      "B6"
+    ],
+    "found": [
+      "B6"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "DELETE /tasks/{id}",
+      "DELETE /tasks/{id}",
+      "GET /tasks/{id}",
+      "GET /tasks"
+    ],
+    "duplicates": [],
+    "reports": [
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "204",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/1') returned status code 404"
+      },
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/1') returned status code 404"
+      },
+      {
+        "endpoint": "GET /tasks/{id}",
+        "expected": "404",
+        "actual": "404",
+        "evidence": "call_api(method='GET', path='/tasks/99999') returned status code 404"
+      },
+      {
+        "endpoint": "GET /admin/stats",
+        "expected": "403",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/admin/stats') returned status code 200"
+      },
+      {
+        "endpoint": "GET /tasks",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "call_api(method='GET', path='/tasks') returned status code 200"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "DELETE /tasks/1",
+        "body": {},
+        "api_key": null,
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": {},
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": null,
+        "expected": null,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": {},
+        "api_key": "no-key",
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": {},
+        "api_key": "",
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": {},
+        "api_key": "",
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": {},
+        "api_key": "",
+        "expected": 422,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": "",
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 9999
+        },
+        "api_key": "",
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":9999,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "done"
+        },
+        "api_key": "",
+        "expected": 200,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      }
+    ]
+  }
+]

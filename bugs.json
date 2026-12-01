@@ -1,0 +1,20 @@
+[
+  {"id": "B1", "endpoint": "POST /tasks", "category": "missing validation",
+   "bug": "Empty title accepted", "expected": "422", "actual": "201", "actual_status": "201",
+   "keywords": ["empty", "blank", "accepted", "no title"]},
+  {"id": "B2", "endpoint": "GET /tasks/{id}", "category": "wrong status code",
+   "bug": "Unknown id returns 200 with empty body", "expected": "404", "actual": "200 {}", "actual_status": "200",
+   "keywords": ["404", "unknown", "not exist", "nonexist", "non-exist", "not found", "empty"]},
+  {"id": "B3", "endpoint": "GET /tasks", "category": "pagination logic",
+   "bug": "Page 1 skips the first item", "expected": "first item included", "actual": "first item missing",
+   "keywords": ["first", "skip", "missing", "page"]},
+  {"id": "B5", "endpoint": "DELETE /tasks/{id}", "category": "state bug",
+   "bug": "Returns 204 but the task still exists", "expected": "task gone", "actual": "task still returned by GET",
+   "keywords": ["still", "exist", "not deleted", "remain", "gone", "after delet"]},
+  {"id": "B6", "endpoint": "GET /admin/stats", "category": "security",
+   "bug": "Normal user key can read admin stats", "expected": "403", "actual": "200", "actual_status": "200",
+   "keywords": ["user", "403", "forbidden", "permission", "non-admin", "admin"]},
+  {"id": "B8", "endpoint": "POST /tasks", "category": "response contract",
+   "bug": "priority returned as a string", "expected": "number, e.g. 2", "actual": "string, e.g. \"2\"",
+   "keywords": ["string", "quote", "type", "integer", "number"]}
+]

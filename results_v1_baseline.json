@@ -1,0 +1,2197 @@
+[
+  {
+    "setup": "none",
+    "run": 1,
+    "seconds": 705,
+    "api_calls": 0,
+    "nudges": 0,
+    "text_calls": 38,
+    "covered": 0,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'body': {'priority': 4, 'status': 'done', 'title': 'Test Task'}, 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 6,
+        "tool": "call_api",
+        "args": "{'method': 'DELETE', 'body': {'priority': 4, 'status': 'done', 'title': 'Test Task'}, 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 7,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'priority': 4, 'status': 'done', 'title': 'Test Task'}, 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 8,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 'abc', 'status': 'open', 'title': ''}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 10,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 14,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 24,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 29,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'admin-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'body': {'x-api-key': 'invalid-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 5232,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [],
+    "reports": [],
+    "call_log": []
+  },
+  {
+    "setup": "none",
+    "run": 2,
+    "seconds": 332,
+    "api_calls": 12,
+    "nudges": 1,
+    "text_calls": 1,
+    "covered": 6,
+    "required": 6,
+    "steps": 22,
+    "ended": "summary",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "POST",
+        "args": "{'title': 'Test Task', 'priority': 3, 'status': 'open'}",
+        "error": "ERROR: unknown tool 'POST'. Available: ['get_api_spec', 'call_api', 'report_bug']"
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'expected_status': 403, 'method': 'GET', 'path': '/admin/stats', 'headers': {'x-api-key': 'user-key'}}",
+        "error": "ERROR: call_api does not accept ['headers']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 11,
+        "tool": "report_bug",
+        "args": "{'message': 'Expected status code 200 but got 404 for GET /tasks/1'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      }
+    ],
+    "max_prompt_tokens": 2798,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [
+      "GET /tasks/{id}",
+      "PUT /tasks/{id}",
+      "DELETE /tasks/{id}",
+      "DELETE /tasks/{id}"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/{id}",
+        "expected": "200",
+        "actual": "404",
+        "evidence": "call_api(method='GET', path='/tasks/1') returned STATUS 404 BODY: {'detail': 'Task not found'}"
+      },
+      {
+        "endpoint": "PUT /tasks/{id}",
+        "expected": "200",
+        "actual": "422",
+        "evidence": "call_api(method='PUT', path='/tasks/1') returned STATUS 422 BODY: {'detail': [{'type': 'missing', 'loc': ['body'], 'msg': 'Field required', 'input': None}]}"
+      },
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "204",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/1') returned STATUS 404 BODY: {'detail': 'Task not found'}"
+      },
+      {
+        "endpoint": "DELETE /tasks/{id}",
+        "expected": "422",
+        "actual": "404",
+        "evidence": "call_api(method='DELETE', path='/tasks/1') returned STATUS 404 BODY: {'detail': 'Task not found'}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 200,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 204,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      }
+    ]
+  },
+  {
+    "setup": "none",
+    "run": 3,
+    "seconds": 842,
+    "api_calls": 0,
+    "nudges": 0,
+    "text_calls": 5,
+    "covered": 0,
+    "required": 6,
+    "steps": 7,
+    "ended": "model_error",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 6,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 3498,
+    "active": [],
+    "found": [],
+    "missed": [],
+    "false_alarms": [],
+    "reports": [],
+    "call_log": []
+  },
+  {
+    "setup": "B2",
+    "run": 1,
+    "seconds": 806,
+    "api_calls": 17,
+    "nudges": 1,
+    "text_calls": 34,
+    "covered": 6,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 7,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'body': \"{'title': 'Updated Task', 'priority': 4}\", 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'DELETE', 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'headers': {'x-api-key': 'user-key'}, 'path': '/admin/stats'}",
+        "error": "ERROR: call_api does not accept ['headers']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'api_key': 'user-key', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'api_key': 'admin-key', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3, 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 29,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/1?status=invalid'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'body': \"{'title': 'Updated Task', 'priority': 4}\", 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'method': 'DELETE', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'api_key': 'user-key', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'api_key': 'admin-key', 'path': '/admin/stats'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 5281,
+    "active": [
+      "B2"
+    ],
+    "found": [
+      "B2"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "GET /tasks/1"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "{\"method\": \"GET\", \"url\": \"/tasks/99999\", \"expected_status\": 404}"
+      },
+      {
+        "endpoint": "GET /tasks/1",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "{\"method\": \"GET\", \"url\": \"/tasks/1\", \"expected_status\": 404}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Updated Task\",\"priority\":4,\"status\":\"open\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/1?status=invalid",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "PUT /tasks/99999",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4
+        },
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":1,\"open\":0,\"done\":1}"
+      }
+    ]
+  },
+  {
+    "setup": "B2",
+    "run": 2,
+    "seconds": 571,
+    "api_calls": 11,
+    "nudges": 0,
+    "text_calls": 1,
+    "covered": 1,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'headers': {}, 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['headers']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 10,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 14,
+        "tool": "call_api",
+        "args": "{'expected_status': 201, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'expected_status': 201, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'expected_status': 201, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': 201, 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': 201, 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'expected_status': 201, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': 'done'}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 24,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': 422, 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 29,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'expected_status': 422, 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'expected_status': 422, 'method': 'POST', 'body': \"{'title': 'Test Task', 'status': ''}\", 'path': '/tasks'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      }
+    ],
+    "max_prompt_tokens": 4620,
+    "active": [
+      "B2"
+    ],
+    "found": [],
+    "missed": [
+      "B2"
+    ],
+    "false_alarms": [],
+    "reports": [],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":2,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 300
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be less than or equal to 5\",\"input\":300,\"ctx\":{\"le\":5}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":3,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":4,\"title\":\"Test Task\",\"priority\":3,\"status\":\"done\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be 'open' or 'done'\",\"input\":\"\",\"ctx\":{\"expected\":\"'open' or 'done'\"}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"\"}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "status": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be 'open' or 'done'\",\"input\":\"\",\"ctx\":{\"expected\":\"'open' or 'done'\"}}]}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "",
+          "priority": 3
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": ""
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"priority\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"\"}]}"
+      }
+    ]
+  },
+  {
+    "setup": "B2",
+    "run": 3,
+    "seconds": 601,
+    "api_calls": 15,
+    "nudges": 1,
+    "text_calls": 20,
+    "covered": 6,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'endpoint': '/tasks', 'method': 'GET'}",
+        "error": "ERROR: call_api does not accept ['endpoint']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'GET'}",
+        "error": "ERROR calling call_api: call_api() missing 1 required positional argument: 'path'"
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'path': '/tasks', 'method': 'GET'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 9,
+        "tool": "report_bug",
+        "args": "{'message': 'GET /tasks/99999 returned 200 instead of 404'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 10,
+        "tool": "report_bug",
+        "args": "{'endpoint': '/tasks/99999', 'expected': 404, 'actual': 200, 'evidence': \"call_api(path='/tasks/99999', method='GET') returned status 200\"}",
+        "error": "ERROR: endpoint must look like 'GET /tasks/{id}' (method, space, path)."
+      },
+      {
+        "step": 22,
+        "tool": "report_bug",
+        "args": "{'evidence': \"call_api(path='/tasks/1', method='DELETE') returned status 200\", 'endpoint': 'DELETE /tasks/1', 'expected': 404, 'actual': 200}",
+        "error": "ERROR: 'actual' must state the status the API really returned for DELETE /tasks/{id}. The mismatched responses had status [404]."
+      },
+      {
+        "step": 23,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'DELETE /tasks/1', 'expected': 404, 'evidence': \"call_api(path='/tasks/1', method='DELETE') returned status 200\"}",
+        "error": "ERROR calling report_bug: report_bug() missing 1 required positional argument: 'actual'"
+      },
+      {
+        "step": 25,
+        "tool": "report_bug",
+        "args": "{'expected': 404, 'actual': 422, 'endpoint': 'PUT /tasks/99999', 'evidence': \"call_api(path='/tasks/99999', method='PUT') returned status 422\"}",
+        "error": "ERROR: no request to PUT /tasks/{id} had a CHECK: MISMATCH, so there is nothing to report. A bug report must be backed by a real request whose status differed f"
+      },
+      {
+        "step": 26,
+        "tool": "report_bug",
+        "args": "{'endpoint': 'PUT /tasks/99999', 'evidence': \"call_api(path='/tasks/99999', method='PUT') returned status 422\", 'expected': 404, 'actual': 404}",
+        "error": "ERROR: no request to PUT /tasks/{id} had a CHECK: MISMATCH, so there is nothing to report. A bug report must be backed by a real request whose status differed f"
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'path': '/tasks/1', 'method': 'GET'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'path': '/tasks/99999', 'expected_status': 200, 'method': 'GET'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'expected_status': 200, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'expected_status': 200, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'expected_status': 200, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'expected_status': 200, 'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: you already sent this exact request 2 times. Do not repeat it. Test something different: another endpoint, another id, or another kind of invalid input."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 4384,
+    "active": [
+      "B2"
+    ],
+    "found": [
+      "B2"
+    ],
+    "missed": [],
+    "false_alarms": [
+      "DELETE /tasks/1"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks/99999",
+        "expected": "404",
+        "actual": "200",
+        "evidence": "call_api(path='/tasks/99999', method='GET') returned status 200"
+      },
+      {
+        "endpoint": "DELETE /tasks/1",
+        "expected": "404",
+        "actual": "404",
+        "evidence": "call_api(path='/tasks/1', method='DELETE') returned status 200"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[]"
+      },
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "open"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Updated Task\",\"priority\":4,\"status\":\"done\"}"
+      },
+      {
+        "request": "PUT /tasks/99999",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": {
+          "title": "",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 422,
+        "response": "{\"detail\":\"title must not be empty\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 204,
+        "status": 204,
+        "response": "(empty body)"
+      },
+      {
+        "request": "DELETE /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "DELETE /tasks/1",
+        "body": {
+          "title": "Updated Task",
+          "priority": 4,
+          "status": "done"
+        },
+        "api_key": null,
+        "expected": 422,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": null,
+        "expected": 401,
+        "status": 401,
+        "response": "{\"detail\":\"Missing or invalid API key\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "user-key",
+        "expected": 403,
+        "status": 403,
+        "response": "{\"detail\":\"Admin access required\"}"
+      },
+      {
+        "request": "GET /admin/stats",
+        "body": null,
+        "api_key": "admin-key",
+        "expected": 200,
+        "status": 200,
+        "response": "{\"total\":0,\"open\":0,\"done\":0}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 200,
+        "response": "{}"
+      }
+    ]
+  },
+  {
+    "setup": "B6",
+    "run": 1,
+    "seconds": 616,
+    "api_calls": 9,
+    "nudges": 0,
+    "text_calls": 20,
+    "covered": 4,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'title': 'Test Task', 'priority': 3, 'status': 'open'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 6,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 8,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'params': {'page': '', 'limit': 'abc'}, 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'params': {'page': '', 'limit': 'abc'}, 'expected_status': 422, 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 10,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'query_string': 'page=&limit=abc', 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'params': 'page=abc&limit=', 'expected_status': 422, 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'query_string': 'page=abc&limit=', 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'params': 'page=abc&limit=', 'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 14,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 16,
+        "tool": "report_bug",
+        "args": "{'message': 'The API returned 200 when I expected 422 for invalid input'}",
+        "error": "ERROR: report_bug does not accept ['message']. It only accepts: ['endpoint', 'expected', 'actual', 'evidence']."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'params': {'page': '', 'limit': 'abc'}, 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'query_string': 'page=&limit=abc', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 24,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'params': 'page=abc&limit=', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'query_string': 'page=abc&limit=', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'params': 'page=abc&limit=', 'method': 'GET', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'path': '/tasks/1'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'path': '/tasks/99999'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'params': {'page': '', 'limit': 'abc'}, 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'query_string': 'page=&limit=abc', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'params': 'page=abc&limit=', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'query_string': 'page=abc&limit=', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['query_string']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'PUT', 'params': 'page=abc&limit=', 'path': '/tasks/1'}",
+        "error": "ERROR: call_api does not accept ['params']. It only accepts: ['method', 'path', 'body', 'api_key', 'expected_status']."
+      }
+    ],
+    "max_prompt_tokens": 4517,
+    "active": [
+      "B6"
+    ],
+    "found": [],
+    "missed": [
+      "B6"
+    ],
+    "false_alarms": [
+      "GET /tasks",
+      "GET /tasks/1",
+      "PUT /tasks/1",
+      "PUT /tasks/99999"
+    ],
+    "reports": [
+      {
+        "endpoint": "GET /tasks",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "Request: GET /tasks\nResponse: \n[\n    {\n        \"id\": 1,\n        \"title\": \"Test Task\",\n        \"priority\": 3,\n        \"status\": \"open\"\n    }\n]"
+      },
+      {
+        "endpoint": "GET /tasks/1",
+        "expected": "422",
+        "actual": "200",
+        "evidence": "Request: GET /tasks/1\nResponse: \n{\n    \"id\": 1,\n    \"title\": \"Test Task\",\n    \"priority\": 3,\n    \"status\": \"open\"\n}"
+      },
+      {
+        "endpoint": "PUT /tasks/1",
+        "expected": "200",
+        "actual": "422",
+        "evidence": "Request: PUT /tasks/1\nResponse: \n{\n    \"detail\": [\n        {\n            \"type\": \"missing\",\n            \"loc\": [\"body\"],\n            \"msg\": \"Field required\",\n            \"input\": null\n        }\n    ]\n}"
+      },
+      {
+        "endpoint": "PUT /tasks/99999",
+        "expected": "404",
+        "actual": "422",
+        "evidence": "Request: PUT /tasks/99999\nResponse: \n{\n    \"detail\": [\n        {\n            \"type\": \"missing\",\n            \"loc\": [\"body\"],\n            \"msg\": \"Field required\",\n            \"input\": null\n        }\n    ]\n}"
+      }
+    ],
+    "call_log": [
+      {
+        "request": "POST /tasks",
+        "body": {
+          "title": "Test Task",
+          "priority": 3,
+          "status": "open"
+        },
+        "api_key": null,
+        "expected": 201,
+        "status": 201,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "[{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}]"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "GET /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 404,
+        "response": "{\"detail\":\"Task not found\"}"
+      },
+      {
+        "request": "GET /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 422,
+        "status": 200,
+        "response": "{\"id\":1,\"title\":\"Test Task\",\"priority\":3,\"status\":\"open\"}"
+      },
+      {
+        "request": "PUT /tasks/1",
+        "body": null,
+        "api_key": null,
+        "expected": 200,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      },
+      {
+        "request": "PUT /tasks/99999",
+        "body": null,
+        "api_key": null,
+        "expected": 404,
+        "status": 422,
+        "response": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\"],\"msg\":\"Field required\",\"input\":null}]}"
+      }
+    ]
+  },
+  {
+    "setup": "B6",
+    "run": 2,
+    "seconds": 863,
+    "api_calls": 0,
+    "nudges": 0,
+    "text_calls": 38,
+    "covered": 0,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': \"{'title': 'Test Task', 'priority': 3}\", 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 6,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 7,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 8,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 10,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 14,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 24,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 29,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'GET', 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 5233,
+    "active": [
+      "B6"
+    ],
+    "found": [],
+    "missed": [
+      "B6"
+    ],
+    "false_alarms": [],
+    "reports": [],
+    "call_log": []
+  },
+  {
+    "setup": "B6",
+    "run": 3,
+    "seconds": 825,
+    "api_calls": 0,
+    "nudges": 0,
+    "text_calls": 38,
+    "covered": 0,
+    "required": 6,
+    "steps": 40,
+    "ended": "max_steps",
+    "nudge_replies": [],
+    "tool_errors": [
+      {
+        "step": 2,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 3,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 4,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 5,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 6,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 7,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 8,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 9,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 10,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 11,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 12,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 13,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 14,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 15,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 16,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 17,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 18,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 19,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 20,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 21,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 22,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 23,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 24,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 25,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 26,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 27,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 28,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 29,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 30,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 31,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 32,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 33,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 34,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 35,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 36,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 37,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 38,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 39,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      },
+      {
+        "step": 40,
+        "tool": "call_api",
+        "args": "{'method': 'POST', 'body': {'priority': 3, 'status': 'open', 'title': 'Test Task'}, 'path': '/tasks'}",
+        "error": "ERROR: expected_status is required: the HTTP status code (for example 404) that a correct API returns for this request. Decide it first, then call again."
+      }
+    ],
+    "max_prompt_tokens": 4796,
+    "active": [
+      "B6"
+    ],
+    "found": [],
+    "missed": [
+      "B6"
+    ],
+    "false_alarms": [],
+    "reports": [],
+    "call_log": []
+  }
+]
